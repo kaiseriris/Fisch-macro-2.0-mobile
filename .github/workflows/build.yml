@@ -94,5 +94,5 @@ jobs:
             Automatically built using GitHub Actions.
           artifacts: ${{ env.PROJECT_DIR }}/**/build/outputs/apk/debug/*.apk
           draft: false
-          prerelease: false
-          makeLatest: true
+          prerelease: ${{ github.ref != 'refs/heads/main' }}
+          makeLatest: ${{ github.ref == 'refs/heads/main' }}
